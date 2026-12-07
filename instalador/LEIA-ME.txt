@@ -1,0 +1,34 @@
+WALKIE-TALKIE — rede de casa
+============================
+
+INSTALAR (em cada computador)
+  1. Copia esta pasta para o computador.
+  2. Duplo clique em "Instalar.cmd". Aceita o pedido do Windows (firewall).
+  3. Aparece um ícone azul junto ao relógio. Já está.
+  Arranca sozinho com o Windows e atualiza-se sozinho.
+
+USAR
+  • F9 (manter carregado): falar. Larga para terminar.
+  • F10: chamar — toca uma campainha nos outros PCs e aparece "<nome> está a chamar-te!".
+  • Quando alguém fala aparece um aviso verde no canto inferior direito com o nome.
+  • Ícone: azul = pronto · vermelho = estás a transmitir · verde = alguém a falar · cinzento = sem rede
+
+DEFINIÇÕES (duplo clique no ícone, ou clique direito › Definições…)
+  • O teu nome
+  • Tecla para falar e tecla para chamar (clica no botão e carrega na tecla; Delete = nenhuma)
+  • Microfone, com barra de nível para testar, e ganho
+  • Colunas/auscultadores e volume, com botão "Testar som"
+  • Bipes, silenciar, iniciar com o Windows, atualizações automáticas
+
+ATUALIZAÇÕES
+  Cada PC vê se há versão nova a cada 6 horas e instala-a sozinho quando ninguém está a falar.
+  Também podes forçar em clique direito › Procurar atualizações.
+  (Só a verificação de versões usa a internet — a voz fica sempre dentro de casa.)
+
+PROBLEMAS
+  • "Ligados (0)": corre o Instalar.cmd outra vez e aceita a firewall; confirma que os PCs estão na mesma rede.
+  • Não transmite: Definições do Windows › Privacidade › Microfone › permitir apps de ambiente de trabalho.
+  • A tecla não funciona com uma janela de administrador em primeiro plano (limitação do Windows).
+
+DESINSTALAR
+  Duplo clique em "Desinstalar.cmd".
