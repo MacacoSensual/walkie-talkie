@@ -1,20 +1,29 @@
-# Builds WalkieTalkie.exe on Windows and publishes it as a GitHub Release
-# whenever a version tag is pushed, e.g.:  git tag v1.2.0 && git push origin v1.2.0
+# When a release is published on GitHub (Releases › Draft a new release, tag e.g. v1.2.0),
+# this builds WalkieTalkie.exe on Windows and attaches it to that release.
 # Every installed copy checks the latest release and updates itself.
 name: Release
 
 on:
-  push:
-    tags: ['v*']
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Existing release tag to (re)build, e.g. v1.1.0'
+        required: true
 
 permissions:
   contents: write
 
 jobs:
-  release:
+  build:
     runs-on: windows-latest
+    env:
+      TAG: ${{ github.event.release.tag_name || inputs.tag }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.TAG }}
 
       - uses: actions/setup-dotnet@v4
         with:
@@ -22,10 +31,10 @@ jobs:
 
       - name: Build
         shell: bash
-        run: dotnet publish -c Release -o out -p:Version=${GITHUB_REF_NAME#v}
+        run: dotnet publish -c Release -o out -p:Version=${TAG#v}
 
-      - name: Publish release
+      - name: Attach exe to the release
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" out/WalkieTalkie.exe --title "Walkie-Talkie $GITHUB_REF_NAME" --generate-notes
+        run: gh release upload "$TAG" out/WalkieTalkie.exe --clobber
